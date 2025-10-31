@@ -3,25 +3,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { motion } from 'framer-motion'
 
-const technologies = [
-    'REST APIs',
-    'GraphQL',
-    'MongoDB',
-    'Node.js',
-    'React',
-    'Next.js',
-    'Laravel',
-    'MySQL',
-    'Tailwind CSS',
-    'TypeScript',
-    'HTML',
-    'CSS',
-    'JavaScript',
-    'jQuery',
-    'Bootstrap',
-    'PHP'
-]
-
 export default function TechnologiesSection() {
     const [isPaused, setIsPaused] = useState(false)
     const [manualScrollOffset, setManualScrollOffset] = useState(0)

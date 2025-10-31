@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 
@@ -38,13 +38,13 @@ export default function ProjectCarousel() {
   const [isAnimating, setIsAnimating] = useState(false)
   const [direction, setDirection] = useState(1)
 
-  const nextProject = (dir = 1) => {
+  const nextProject = useCallback((dir = 1) => {
     if (isAnimating) return
     setIsAnimating(true)
     setDirection(dir)
     setIndex((prev) => (prev + dir + projects.length) % projects.length)
     setTimeout(() => setIsAnimating(false), 700)
-  }
+  }, [isAnimating])
 
   // Auto advance every 5 seconds
   useEffect(() => {
@@ -53,7 +53,7 @@ export default function ProjectCarousel() {
       nextProject(1)
     }, 5000)
     return () => clearInterval(interval)
-  }, [isAutoplayPaused])
+  }, [isAutoplayPaused, nextProject])
 
   const currentProject = projects[index]
 
@@ -81,31 +81,6 @@ export default function ProjectCarousel() {
       rotate: direction > 0 ? 15 : -15,
       zIndex: 0,
     }),
-  }
-
-  // Calculate transform styles for stacked cards
-  const getCardStyles = (projectIndex: number) => {
-    if (projectIndex === index) {
-      return {
-        opacity: 1,
-        transform: 'none',
-        zIndex: 40,
-      }
-    }
-    
-    const offset = (projectIndex - index + projects.length) % projects.length
-    
-    if (offset === 0) return { opacity: 1, transform: 'none', zIndex: 40 }
-    
-    // Random rotation for each card in the stack
-    const rotations = [-3, -3, -5, 6, 2]
-    const rotation = rotations[offset % rotations.length]
-    
-    return {
-      opacity: 0.7,
-      transform: `translateZ(-100px) scale(0.95) rotate(${rotation}deg)`,
-      zIndex: 40 - offset,
-    }
   }
 
   return (

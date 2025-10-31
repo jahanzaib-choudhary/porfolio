@@ -75,7 +75,7 @@ export default function ContactSection() {
                                         <div className="absolute top-full left-1/2 -translate-x-1/2 mt-8 w-[320px] bg-gradient-to-b from-gray-900 via-black to-gray-900 border-2 border-orange-500/50 rounded-2xl p-6 z-50 shadow-[0_20px_60px_rgba(255,111,0,0.3)] backdrop-blur-sm">
                                             <div className="flex flex-col items-center text-center">
                                                 <div className="text-orange-500 font-bold mb-3 text-xl">{testimonial.name}</div>
-                                                <p className="text-gray-300 text-sm leading-relaxed italic">"{testimonial.testimonial}"</p>
+                                                <p className="text-gray-300 text-sm leading-relaxed italic">&ldquo;{testimonial.testimonial}&rdquo;</p>
                             </div>
                                             {/* Arrow pointing up */}
                                             <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 border-l border-t border-orange-500 rotate-45 shadow-lg"></div>
@@ -95,10 +95,10 @@ export default function ContactSection() {
                 <div className="max-w-7xl mx-auto px-6">
                     <div className="flex lg:items-center gap-7 lg:justify-between flex-col lg:flex-row mb-10">
                         <h2 className="max-w-[480px] w-full text-white text-3xl md:text-4xl font-bold">
-                            Ready to launch your <br/>next website? Let's connect.
+                            Ready to launch your <br/>next website? Let&apos;s connect.
                         </h2>
                         <p className="max-w-96 text-white text-sm md:text-base leading-tight">
-                            Jahanzaib Ali isn't just about building websites — it's about building the right solutions with the right approach. I listen, plan, design, and Build — fast.
+                            Jahanzaib Ali isn&apos;t just about building websites — it&apos;s about building the right solutions with the right approach. I listen, plan, design, and Build — fast.
                         </p>
                             </div>
                     

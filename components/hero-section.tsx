@@ -117,7 +117,7 @@ export default function HeroSection() {
                                         asChild
                             className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold text-lg shadow-lg shadow-orange-500/25">
                             <Link href="#contact">
-                                Let's Connect
+                                Let&apos;s Connect
                             </Link>
                         </Button>
                     </motion.div>

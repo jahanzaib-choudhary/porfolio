@@ -43,7 +43,7 @@ export const Navbar = () => {
                             href="https://wa.me/+923084980219"
                             className="md:px-6 px-4 md:py-4 py-3 bg-[radial-gradient(ellipse_313.39%_313.39%_at_50.00%_50.00%,_rgba(255,_111,_0,_0)_0%,_#FF6F00_100%)] hover:bg-orange/20 rounded-[50px] border border-orange text-white text-base xsm:text-lg md:text-xl font-semibold transition-all duration-300"
                         >
-                            Let's connect!
+                            Let&apos;s connect!
                         </Link>
                     </div>
 
@@ -87,7 +87,7 @@ export const Navbar = () => {
                                     href="https://wa.me/+923084980219"
                                     className="md:px-6 px-4 md:py-4 py-3 bg-[radial-gradient(ellipse_313.39%_313.39%_at_50.00%_50.00%,_rgba(255,_111,_0,_0)_0%,_#FF6F00_100%)] hover:bg-orange/20 rounded-[50px] border border-orange text-white text-base xsm:text-lg md:text-xl font-semibold transition-all duration-300"
                                 >
-                                    Let's connect!
+                                    Let&apos;s connect!
                                 </Link>
                             </div>
                         </div>

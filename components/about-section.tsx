@@ -73,6 +73,17 @@ const InteractiveCard = ({ children, className = '', delay = 0, animationType = 
         mass: 0.8
     })
     
+    // All useTransform hooks must be called at top level
+    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-12deg", "12deg"])
+    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["12deg", "-12deg"])
+    const floatY = useTransform(mouseYSpring, [-0.5, 0.5], [8, -8])
+    const floatX = useTransform(mouseXSpring, [-0.5, 0.5], [-4, 4])
+    const rotate = useTransform(mouseXSpring, [-0.5, 0.5], [-3, 3])
+    const bounceY = useTransform(mouseYSpring, [-0.5, 0.5], [0, -12])
+    const waveRotateZ = useTransform(mouseXSpring, [-0.5, 0.5], [-2, 2])
+    const waveY = useTransform(mouseYSpring, [-0.5, 0.5], [0, -6])
+    const pulseRotate = useTransform(mouseXSpring, [-0.5, 0.5], [-1.5, 1.5])
+    
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!cardRef.current) return
         
@@ -94,39 +105,39 @@ const InteractiveCard = ({ children, className = '', delay = 0, animationType = 
         setIsHovered(false)
     }
     
-    // Different animation styles based on type
+    // Different animation styles based on type - now just selects which transforms to use
     const getAnimationStyle = () => {
         switch (animationType) {
             case 'tilt':
                 return {
-                    rotateY: useTransform(mouseXSpring, [-0.5, 0.5], ["-12deg", "12deg"]),
-                    rotateX: useTransform(mouseYSpring, [-0.5, 0.5], ["12deg", "-12deg"]),
+                    rotateY,
+                    rotateX,
                 }
             case 'float':
                 return {
-                    y: useTransform(mouseYSpring, [-0.5, 0.5], [8, -8]),
-                    x: useTransform(mouseXSpring, [-0.5, 0.5], [-4, 4]),
+                    y: floatY,
+                    x: floatX,
                     scale: isHovered ? 1.03 : 1,
                 }
             case 'rotate':
                 return {
-                    rotate: useTransform(mouseXSpring, [-0.5, 0.5], [-3, 3]),
+                    rotate,
                     scale: isHovered ? 1.05 : 1,
                 }
             case 'bounce':
                 return {
-                    y: useTransform(mouseYSpring, [-0.5, 0.5], [0, -12]),
+                    y: bounceY,
                     scale: isHovered ? 1.08 : 1,
                 }
             case 'wave':
                 return {
-                    rotateZ: useTransform(mouseXSpring, [-0.5, 0.5], [-2, 2]),
-                    y: useTransform(mouseYSpring, [-0.5, 0.5], [0, -6]),
+                    rotateZ: waveRotateZ,
+                    y: waveY,
                 }
             case 'pulse':
                 return {
                     scale: isHovered ? 1.04 : 1,
-                    rotate: useTransform(mouseXSpring, [-0.5, 0.5], [-1.5, 1.5]),
+                    rotate: pulseRotate,
                 }
             default:
                 return {}
